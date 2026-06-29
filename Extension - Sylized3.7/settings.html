@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AccelQ Paste Helper — Settings</title>
+  <!-- Use Lato to match AccelQ styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    /* enforce white window background and sizing to match app */
+    body{ background:#ffffff; color:#333333; font-family: Lato, sans-serif; }
+    .card{ background:#ffffff; }
+  </style>
+  <style>
+    /* subtle extra spacing for window mode */
+    body{ padding:14px; }
+    header{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px }
+    .close-btn{ background:transparent; border:none; color:inherit; cursor:pointer; font-weight:700 }
+    
+    /* Settings-specific styles */
+    .settings-group{ margin-top:16px; padding-bottom:12px; border-bottom:1px solid #e6e6e6 }
+    .settings-group:last-child{ border-bottom:none }
+    .settings-group label{ display:block; color:var(--text); font-size:13px; font-weight:600; margin-bottom:8px }
+    
+    /* Checkbox styling */
+    .checkbox-group{ display:flex; align-items:center; gap:8px; margin-top:8px }
+    input[type="checkbox"]{ 
+      width:16px; 
+      height:16px; 
+      cursor:pointer;
+      accent-color: var(--accent-2);
+    }
+    .checkbox-label{ font-size:13px; color:var(--text); cursor:pointer; margin:0 }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <h3>Settings</h3>
+      <button class="close-btn" id="closeWindow" title="Close">✕</button>
+    </header>
+
+    <div class="settings-group">
+      <label for="defaultLineNumber">Default Line Number</label>
+      <input type="text" id="defaultLineNumber" inputmode="numeric" maxlength="5" placeholder="e.g., 1" title="Default line number for paste operations">
+      <div style="font-size:11px; color:var(--muted); margin-top:4px">Leave empty to not auto-fill</div>
+    </div>
+
+    <div class="settings-group">
+      <label>Statement Selection Mode</label>
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px">
+        <div style="display:flex; align-items:center; gap:8px">
+          <input type="radio" id="stmtModeAll" name="statementMode" value="all" checked>
+          <label for="stmtModeAll" class="checkbox-label">All Statements</label>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px">
+          <input type="radio" id="stmtModeSelected" name="statementMode" value="selected">
+          <label for="stmtModeSelected" class="checkbox-label">Selected Statements Only</label>
+        </div>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-top:4px">Controls which statements are retrieved by default</div>
+    </div>
+
+    <div class="settings-group">
+      <div class="checkbox-group">
+        <input type="checkbox" id="clearAfterPaste">
+        <label for="clearAfterPaste" class="checkbox-label">Auto-clear values after successful paste</label>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-top:6px">When enabled, all fields will be cleared automatically after a successful paste operation</div>
+    </div>
+
+    <div class="row-buttons" style="margin-top:16px">
+      <button id="saveSettings" class="btn btn-primary">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Save Settings</span>
+      </button>
+
+      <button id="resetSettings" class="btn btn-ghost">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Reset Defaults</span>
+      </button>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite" role="status" hidden></div>
+  </div>
+
+  <script src="settings.js"></script>
+  <script>
+    document.getElementById('closeWindow').addEventListener('click', () => window.close());
+  </script>
+</body>
+</html>

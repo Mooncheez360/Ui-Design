@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Use Lato to match AccelQ styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="card">
+    <h3>AccelQ Paste Helper</h3>
+
+  <label class="stat-label">Statements (commands): <span id="statementsCount" class="stat-count-inline">0</span></label>
+  <textarea id="statements" rows="1" placeholder="e.g. 36859,36864,36860"></textarea>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Copying From</label>
+        <input type="text" id="fromCompPid" inputmode="numeric" maxlength="8" placeholder="component id">
+      </div>
+      <div class="field small">
+        <label>Line to copy to</label>
+        <input type="text" id="lineNumber" inputmode="numeric" maxlength="3" placeholder="#">
+      </div>
+    </div>
+
+    <label>Copying To:</label>
+    <input type="text" id="toCompPid">
+
+    <details style="margin-top:8px; font-size:12px">
+      <summary style="cursor:pointer; color:var(--muted); font-weight:600">Auth & Context</summary>
+      <div style="margin-top:8px">
+        <label>Access token:</label>
+        <input type="text" id="accessToken">
+
+        <label>Client id:</label>
+        <input type="text" id="clientId">
+
+        <label>Context:</label>
+        <input type="text" id="contextId">
+
+        <label>Url:</label>
+        <input type="text" id="url">
+      </div>
+    </details>
+
+    <div class="toggle-row">
+      <label class="switch" title="Toggle statements selection">
+        <input type="checkbox" id="stmtOptionSwitch" aria-label="Use selected statements">
+        <span class="slider" aria-hidden="true"></span>
+      </label>
+      <div class="toggle-label"><span id="toggleState">All Statements</span></div>
+    </div>
+
+    <div class="row-buttons">
+      <button id="getStatements" class="btn btn-ghost">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7h10v12H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 4h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>Get Statements</span>
+      </button>
+
+      <button id="getInfo" class="btn btn-ghost">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11.5 11h1v4h-1z" fill="currentColor"/></svg>
+        <span>Get Info</span>
+      </button>
+      
+      <button id="openWindow" class="btn btn-ghost" title="Pop out to a persistent window">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3h7v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14L21 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="7" width="11" height="13" rx="2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Pop out</span>
+      </button>
+    </div>
+
+    <div class="row-buttons">
+      <button id="confirmPaste" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v1H8V3a1 1 0 0 1 1-1z" fill="currentColor" opacity="0.9"/><path d="M5 5h14v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5z" fill="currentColor" opacity="0.65"/></svg>
+        <span>Confirm &amp; Paste</span>
+      </button>
+
+      <button id="clearValues" class="btn btn-danger">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Clear All</span>
+      </button>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite" role="status" hidden></div>
+  </div>
+
+  <script src="popup.js"></script>
+
+</body>
+</html>

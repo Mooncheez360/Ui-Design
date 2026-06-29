@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "AccelQ Paste Helper",
+  "version": "1.0",
+  "description": "Copy and paste complex items between AccelQ tabs",
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "windows"
+  ],
+  "host_permissions": [
+    "*://goldpointsystems.accelq.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+            "16": "images/eagle16.png",
+            "32": "images/eagle32.png",
+            "48": "images/eagle48.png",
+            "128": "images/eagle128.png"
+          }
+  }
+}
